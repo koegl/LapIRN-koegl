@@ -1,11 +1,11 @@
-"""Experiment 2: rigidity penalties evaluated with all rigidity measures -> PDF + LaTeX.
+"""Experiment 2: rigidity losses evaluated with all rigidity measures -> PDF + LaTeX.
 
 R2-R4 (rigidity.py) relative to R1 (no rigidity), per patient:
     (a) each rigidity measure as a percentage of its value without rigidity
         (residual of a per-bone rigid fit, |det J - 1|, orthonormality
         deviation, short and long distance distortion; lower = more rigid).
-        A penalty that is consistently rigid sits low in every group; each
-        penalty is expected to win on the measure it optimizes itself.
+        A loss that is consistently rigid sits low in every group; each
+        loss is expected to win on the measure it optimizes itself.
     (b) the accuracy cost: CT, bone, and soft-tissue Dice minus R1 (points)
 Points: patient means; bars: 95 % patient-bootstrap CIs.
 
@@ -34,7 +34,7 @@ RIGIDITY = {
     "dist_distortion_short": "Distortion\nshort",
     "dist_distortion_long": "Distortion\nlong",
 }
-ACCURACY = {"dice_ct": "CT", "bone_dice": "Bone", "soft_dice": "Soft tissue"}
+ACCURACY = {"dice_ct": "CT organ", "bone_dice": "CT bone", "soft_dice": "CT soft tissue"}
 N_BOOTSTRAP = 2000
 SEED = 0
 DODGE = 0.22
@@ -170,11 +170,11 @@ def main() -> None:
     tex = rf"""\begin{{figure}}[t]
 \centering
 \includegraphics[width=\textwidth]{{figures/rigidity_measures.pdf}}
-\caption{{Bone-rigidity measures on the test set ({n} patients, 38 pairs).
-The network was trained with the PET-preservation losses and followed by instance optimization (IO) with the PET-preservation terms and one validation-selected bone-rigidity penalty.
+\caption{{Bone-rigidity measures on the test set.
+The network was trained with the PET-derived lesion losses and followed by instance optimization (IO) with the same losses and one validation-selected bone-rigidity loss.
 (a)~Bone rigidity relative to IO without bone rigidity (dashed, 100\,\%): residual of a rigid fit to each bone, Staring energy (properness, orthonormality, and affinity) on the whole bone, and distortion of short (5--15~mm) and long ($\geq15$~mm) within-bone distances.
-(b)~Change of CT-organ, bone, and soft-tissue Dice relative to IO without bone rigidity.
-Color and marker shape identify the bone-rigidity penalty.
+(b)~Change of CT-organ, CT-bone, and CT-soft-tissue Dice relative to IO without bone rigidity.
+Color and marker shape identify the bone-rigidity loss.
 Points are means over patients after averaging each patient's pairs.
 Bars are 95\,\% patient-bootstrap confidence intervals.}}
 \label{{fig:rigidity_measures}}

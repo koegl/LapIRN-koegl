@@ -1,14 +1,19 @@
 \begin{table}[t]
 \centering
-\caption{Contribution of each PET term in IO (test set; CT Dice: 28 patients, PET: 26 patients): network trained without PET losses (T1), IO with all PET terms or with one term removed. Mean$\pm$SD over patients. $^{\dagger}$/$^{\ddagger}$: significantly better/worse than with all terms (two-sided Wilcoxon signed-rank test on patient values, Holm-corrected over four comparisons within each column, $p<0.05$).}
+\caption{Leave-one-out test-set analysis of PET-derived lesion losses during instance optimization (IO).
+The network is trained without PET-derived lesion losses and followed by IO with all PET-derived lesion losses or with one loss removed.
+Bold identifies the preselected full-loss configuration used as the comparison reference.
+Mean$\pm$standard deviation (SD) over patients.
+$^{\dagger}$/$^{\ddagger}$: significantly better/worse than with all four PET-derived lesion losses (two-sided Wilcoxon signed-rank test on patient values, Holm-corrected over four comparisons within each column, $p<0.05$).
+This test-set analysis was not used to select a reduced set of PET-derived lesion losses.}
 \label{tab:loo}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{lccc}
 \toprule
-IO PET terms & Dice (\%) $\uparrow$ & $|\Delta\mathrm{MTV}|$ (\%) $\downarrow$ & $|\Delta\mathrm{TLG}|$ (\%) $\downarrow$ \\
+IO PET-derived lesion losses & CT-organ Dice (\%) $\uparrow$ & $|\Delta\mathrm{MTV}|$ (\%) $\downarrow$ & $|\Delta\mathrm{TLG}|$ (\%) $\downarrow$ \\
 \midrule
-All PET terms & 78.6$\pm$4.4 & 9.3$\pm$11.6 & 11.8$\pm$11.7 \\
+\textbf{All PET-derived lesion losses} & $\boldsymbol{78.6\pm4.4}$ & $\boldsymbol{9.3\pm11.6}$ & $\boldsymbol{11.8\pm11.7}$ \\
 \midrule
 without $\mathcal{L}_{\mathrm{MTV}}$ & 79.3$\pm$4.6$^{\dagger}$ & 8.6$\pm$11.6 & 10.7$\pm$11.9$^{\dagger}$ \\
 without $\mathcal{L}_{\overline{J}}$ & 78.7$\pm$4.5 & 10.4$\pm$11.1$^{\ddagger}$ & 13.5$\pm$11.2$^{\ddagger}$ \\

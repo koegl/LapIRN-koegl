@@ -31,9 +31,9 @@ CONDITIONS: Dict[str, Tuple[str, str, Optional[str]]] = {
 }
 DISPLAY_NAMES = {
     "None": "None",
-    "PET": "PET preservation",
+    "PET": "PET-derived lesion",
     "Rigidity": "Bone rigidity",
-    "PET + rigidity": "PET preservation + bone rigidity",
+    "PET + rigidity": "PET-derived lesion + bone rigidity",
 }
 METRICS = ("dice_ct", "mtv_bias", "tlg_bias")
 BLOCKS = (
@@ -86,9 +86,10 @@ def main() -> None:
                 if q2.get(name, 1.0) < ALPHA:
                     mark += r"^{*}" if not mark else r"{}^{*}"
                 mark = f"${mark}$" if mark else ""
-                cells[name].append(
-                    rf"{fmt(values.mean(), decimals)}$\pm${fmt(values.std(), decimals)}{mark}"
-                )
+                value = rf"{fmt(values.mean(), decimals)}$\pm${fmt(values.std(), decimals)}"
+                if block == 2 and name == "PET + rigidity":
+                    value = rf"$\boldsymbol{{{fmt(values.mean(), decimals)}\pm{fmt(values.std(), decimals)}}}$"
+                cells[name].append(value + mark)
 
     headers = [METRIC_COLUMNS[m][0] for m in METRICS]
     n_cols = len(METRICS)
@@ -108,13 +109,13 @@ def main() -> None:
         rf"\cmidrule(lr){{{2 + i * n_cols}-{1 + (i + 1) * n_cols}}}"
         for i in range(len(BLOCKS))
     )
-    tex = rf"""\begin{{table}}[t]
+    tex = rf"""\begin{{table}}[H]
 \centering
-\caption{{Effect of the PET-preservation and bone-rigidity losses and of where they act on the test set, with numerical values from Fig.~\ref{{fig:q2}}.
-CT-organ Dice includes {n} patients and {n_pairs} pairs, whereas metabolic tumor volume (MTV) and total lesion glycolysis (TLG) include {n_pet} patients and {n_pet_pairs} pairs.
+\caption{{Effect of the PET-derived lesion and bone-rigidity losses and of where they act on the test set, with numerical values from Fig.~\ref{{fig:q2}}.
 The left block shows each network without instance optimization (IO).
 The middle block shows the same network followed by IO with the same loss configuration.
 The right block shows the network trained without either loss group followed by IO with the stated configuration.
+Bold values identify the configuration selected on the validation set.
 Values are mean$\pm$standard deviation (SD) over patients after averaging each patient's eligible pairs.
 $^{{\dagger}}$/$^{{\ddagger}}$ denote significantly better/worse results than without either loss group in the same block.
 For the right block, the reference is the network without either loss group followed by IO.

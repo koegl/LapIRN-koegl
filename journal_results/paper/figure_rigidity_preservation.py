@@ -1,8 +1,8 @@
 """Experiment 2: effect of the rigidity weight on lesion preservation -> PDF + LaTeX.
 
 Rigidity weight sweep on the validation set (T2 + PET IO with one rigidity
-penalty at x0.1 ... x100 of its calibrated reference weight): |MTV change| and
-|TLG change| against the weight factor, one line per penalty; dashed: no
+loss at x0.1 ... x100 of its calibrated reference weight): |MTV change| and
+|TLG change| against the weight factor, one line per loss; dashed: no
 rigidity (R1 = I2 on val); outlined: weight chosen for the test set. Patient
 means from the per-pair CSVs of the sweep.
 
@@ -108,7 +108,7 @@ def main() -> None:
                 zorder=5,
             )
         ax.set_xticks([ZERO_X, -1, 0, 1, 2], ["0", "0.1", "1", "10", "100"])
-        ax.set_xlabel(r"Bone-rigidity weight (factor of the reference weight)")
+        ax.set_xlabel(r"Scale factor for bone-rigidity coefficient")
         ax.set_ylabel(label)
         ax.grid(color="#e4e3df", linewidth=0.5)
         ax.set_axisbelow(True)
@@ -138,7 +138,7 @@ def main() -> None:
             marker="*",
             markersize=8,
             linestyle="",
-            label="no bone rigidity (weight 0)",
+            label="no bone rigidity (coefficient 0)",
         ),
         Line2D(
             [],
@@ -148,7 +148,7 @@ def main() -> None:
             markersize=6,
             markeredgecolor=TEXT,
             linestyle="",
-            label="chosen weight",
+            label="chosen coefficient",
         ),
     ]
     fig.legend(
@@ -169,13 +169,13 @@ def main() -> None:
     tex = r"""\begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/rigidity_preservation.pdf}
-\caption{Effect of bone-rigidity weight on lesion preservation on the validation set (26 patients, 32 lesion-positive pairs).
-The network was trained with the PET-preservation losses and followed by instance optimization (IO) with the PET-preservation terms and one bone-rigidity penalty at $0.1$ to $100$ times its calibrated reference weight.
-(a)~Absolute metabolic tumor volume (MTV) change and (b)~absolute total lesion glycolysis (TLG) change.
-Color identifies the bone-rigidity penalty.
-The star and dashed line denote IO without bone rigidity (weight 0).
-The dotted segment connects this reference to the smallest nonzero weight.
-The outlined marker denotes the weight chosen for the test set.
+\caption{Effect of bone-rigidity coefficient on lesion preservation on the validation set.
+The network was trained with the PET-derived lesion losses and followed by instance optimization (IO) with the same losses and one bone-rigidity loss at $0.1$ to $100$ times its calibrated reference coefficient.
+Absolute registration-induced change in (a)~metabolic tumor volume (MTV) and (b)~total lesion glycolysis (TLG).
+Color identifies the bone-rigidity loss.
+The star and dashed line denote IO without bone rigidity (coefficient 0).
+The dotted segment connects this reference to the smallest nonzero scale factor.
+The outlined marker denotes the coefficient chosen for the test set.
 Points are means over patients after averaging each patient's lesion-positive pairs.}
 \label{fig:rigidity_preservation}
 \end{figure}

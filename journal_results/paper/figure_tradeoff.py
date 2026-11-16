@@ -266,7 +266,7 @@ def main() -> None:
         )
     handles, names = [], []
     for kind, mask in (
-        ("gt", "reference masks"),
+        ("gt", "ground-truth masks"),
         ("pred", "predicted masks (used by IO)"),
     ):
         handles += [
@@ -286,7 +286,7 @@ def main() -> None:
     handles.append(
         plt.Line2D([], [], color=GT_MASK_COLOR, marker="*", markersize=9, linestyle="")
     )
-    names.append("IO with reference\nlesion masks")
+    names.append("IO with ground-truth\nlesion masks")
     fig.legend(
         handles,
         names,
@@ -298,7 +298,7 @@ def main() -> None:
         fontsize=7,
     )
     fig.tight_layout(w_pad=1.0, rect=(0, 0.06, 1, 1))
-    fig.supxlabel(r"PET-preservation weight scale in IO", fontsize=8, color=TEXT, y=0.0)
+    fig.supxlabel(r"PET-derived lesion loss coefficient scale in IO", fontsize=8, color=TEXT, y=0.0)
 
     PAPER_FIGURE_DIR.mkdir(parents=True, exist_ok=True)
     fig.savefig(PAPER_FIGURE_DIR / "tradeoff.pdf", bbox_inches="tight", pad_inches=0)
@@ -309,13 +309,12 @@ def main() -> None:
     tex = rf"""\begin{{figure}}[t]
 \centering
 \includegraphics[width=\textwidth]{{figures/tradeoff.pdf}}
-\caption{{Effect of the PET-preservation loss weight during instance optimization (IO) on the test set: (a) CT-organ Dice, (b) metabolic tumor volume (MTV) change, and (c) total lesion glycolysis (TLG) change.
-The network trained without PET-preservation losses is followed by IO with all PET-preservation loss weights scaled by the stated factor, where 0 denotes no PET-preservation losses and 1 the training-derived weights.
-Metrics are computed on the predicted organ and lesion masks optimized during IO (orange squares) and on the reference organ and lesion masks (blue circles).
-CT-organ Dice includes {n_dice} patients and {n_dice_pairs} pairs, while MTV and TLG include {n_masks} patients and {n_mask_pairs} pairs with lesions in both mask sets.
+\caption{{Effect of the PET-derived lesion loss coefficient during instance optimization (IO) on the test set: (a) CT-organ Dice and registration-induced changes in (b) metabolic tumor volume (MTV) and (c) total lesion glycolysis (TLG).
+The network trained without PET-derived lesion or bone-rigidity losses is followed by IO without bone rigidity and with all PET-derived lesion loss coefficients scaled by the stated factor, where 0 denotes no PET-derived lesion losses and 1 the training-derived coefficients.
+Metrics are computed on the predicted organ and lesion masks optimized during IO (orange squares) and on the ground-truth organ and lesion masks (blue circles).
 Solid curves show the results after IO, and dashed lines show the network output before IO.
 The outlined point and dotted line identify the operating point selected on the validation set.
-Black stars show IO performed with the reference instead of the predicted lesion masks at $\times0.1$ and $\times1$, evaluated on the reference organ and lesion masks.
+Black stars show IO performed with ground-truth instead of predicted lesion masks at $\times0.1$ and $\times1$, evaluated on the ground-truth organ and lesion masks.
 The isolated black stars are shown without confidence intervals.
 Curves show means over patients after averaging eligible pairs, and their bands show 95\,\% patient-bootstrap confidence intervals.}}
 \label{{fig:tradeoff}}

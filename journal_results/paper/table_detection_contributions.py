@@ -31,14 +31,14 @@ def main() -> None:
         assert abs(cells[run, "all"][1] - pair["tlg_bias"]) < 0.01, run
         print(run, "  ".join(f"{g}: {cells[run, g][0]:.1f} / {cells[run, g][1]:.1f}" for g, _ in GROUPS))
     caption = (
-        "Contributions of lesion-coverage groups to the evaluated metabolic tumor volume (MTV) and "
-        "total lesion glycolysis (TLG) change in 26 test patients (1435 reference lesion components, 30 pairs). "
+        "Contributions of lesion-coverage groups to registration-induced metabolic tumor volume (MTV) and "
+        "total lesion glycolysis (TLG) change on the test set. "
         "Components are grouped by the fraction covered by the predicted lesion mask used during instance "
         "optimization (IO). Missed denotes 0\\,% coverage, partly covered less than 50\\,%, and covered at "
-        "least 50\\,%. The network is trained without PET-preservation losses. "
-        "PET $\\times0$ denotes IO without PET-preservation losses, PET $\\times0.1$ the tuned weights, "
-        "and PET $\\times1$ the weights used in network training. A group's contribution is the percentage "
-        "image-level change obtained when only lesions in that group change, averaged over patients after "
+        "least 50\\,%. The network is trained without PET-derived lesion losses. "
+        "PET $\\times0$ denotes IO without PET-derived lesion losses, PET $\\times0.1$ the tuned coefficients, "
+        "and PET $\\times1$ the coefficients used in network training. A group's contribution is the percentage "
+        "image-level change obtained by summing the registration-induced differences only for lesions in that group, averaged over patients after "
         "averaging eligible image pairs. "
         "All denotes the evaluation metric. The contributions can sum to more than the evaluation metric "
         "because changes in different groups can cancel."

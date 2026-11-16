@@ -16,7 +16,7 @@ import common
 CHOSEN = common.REPO / "evaluation_official_scorer" / "io_tuning" / "chosen.json"
 STAGES = (
     ("optimiser", "Stage 1: learning rate / iterations"),
-    ("pet", "Stage 2: PET weight scale (learning rate 0.025, 40 iterations)"),
+    ("pet", "Stage 2: PET coefficient scale (learning rate 0.025, 40 iterations)"),
 )
 N_COLUMNS = 8
 
@@ -33,12 +33,9 @@ def main() -> None:
     lines = []
     for stage, title in STAGES:
         table = stages[stage]["table"]
-        chosen = stages[stage]["chosen"]
         lines.append(rf"\multicolumn{{{N_COLUMNS}}}{{l}}{{\textit{{{title}}}}} \\")
         for row in table:
             label = candidate_label(stage, row["candidate"])
-            if row["candidate"] == chosen:
-                label = rf"\textbf{{{label}}}"
             lines.append(
                 f"{label} & {100 * row['dice_ct']:.1f} & {row['hd95']:.2f}"
                 f" & {100 * row['mtv_bias']:.1f} & {100 * row['tlg_bias']:.1f}"
@@ -49,14 +46,13 @@ def main() -> None:
     body = "\n".join(lines[:-1])
     tex = rf"""\begin{{table}}[t]
 \centering
-\caption{{Instance-optimization (IO) tuning on the validation set using the network trained with the PET-preservation and bone-rigidity losses.
-CT-organ Dice includes 26 patients and 38 pairs, whereas metabolic tumor volume (MTV) and total lesion glycolysis (TLG) include 26 patients and 32 lesion-positive pairs.
+\caption{{Instance-optimization (IO) tuning on the validation set using the network trained with the PET-derived lesion and bone-rigidity losses.
 Stage 1 varies learning rate and iterations.
-Stage 2 varies the common scale of the four PET-preservation loss weights relative to the training-derived values.
-Within each stage, the chosen setting (bold) has the lowest $|\Delta\mathrm{{MTV}}|+|\Delta\mathrm{{TLG}}|$ among candidates within two points of the highest CT-organ Dice (``Within'').
+Stage 2 varies the common scale of the four PET-derived lesion loss coefficients relative to the training-derived values.
+Within each stage, the selected setting has the lowest $|\Delta\mathrm{{MTV}}|+|\Delta\mathrm{{TLG}}|$ among candidates within two points of the highest CT-organ Dice (``Within'').
 HD95 denotes the 95th-percentile Hausdorff distance, NDV non-diffeomorphic volume, and ppm parts per million.
 Candidates are sorted by CT-organ Dice.
-Values are means over patients after averaging eligible pairs, and the bone-rigidity weight was fixed at 0.25 (Sec.~\ref{{sect:tuning}}).}}
+Values are means over patients after averaging eligible pairs, and the bone-rigidity coefficient was fixed at 0.25 (Sec.~\ref{{sect:tuning}}).}}
 \label{{tab:io_tuning}}
 \resizebox{{\textwidth}}{{!}}{{%
 \begin{{tabular}}{{l{"c" * (N_COLUMNS - 1)}}}

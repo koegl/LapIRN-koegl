@@ -1,21 +1,26 @@
-\begin{table}[t]
+\begin{table}[H]
 \centering
-\caption{Effect of the PET-preservation and rigidity losses and of where they act on the test set (CT Dice: 28 patients, 38 pairs; metabolic tumor volume [MTV] and total lesion glycolysis [TLG]: 26 patients, 30 pairs); numerical values from Fig.~\ref{fig:q2}.
-Left: network trained with the losses, without instance optimization (IO); middle: the same network followed by IO with the same losses; right: the network trained without losses followed by IO with the losses.
-Values are mean$\pm$SD over patients after averaging each patient's eligible pairs.
-$^{\dagger}$/$^{\ddagger}$: significantly better/worse than without losses in the same block (for the right block: the network without losses with IO); $^{*}$: significantly different from the same losses in training and IO (two-sided Wilcoxon signed-rank tests on patient values, Holm-corrected over three comparisons within each column, $p<0.05$).}
+\caption{Effect of the PET-derived lesion and bone-rigidity losses and of where they act on the test set, with numerical values from Fig.~\ref{fig:q2}.
+The left block shows each network without instance optimization (IO).
+The middle block shows the same network followed by IO with the same loss configuration.
+The right block shows the network trained without either loss group followed by IO with the stated configuration.
+Bold values identify the configuration selected on the validation set.
+Values are mean$\pm$standard deviation (SD) over patients after averaging each patient's eligible pairs.
+$^{\dagger}$/$^{\ddagger}$ denote significantly better/worse results than without either loss group in the same block.
+For the right block, the reference is the network without either loss group followed by IO.
+$^{*}$ denotes a significant difference from the same configuration in training and IO (two-sided Wilcoxon signed-rank tests on patient values, Holm-corrected over three comparisons within each column, $p<0.05$).}
 \label{tab:ablations}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccccc}
 \toprule
- & \multicolumn{3}{c}{Losses only in training (no IO)} & \multicolumn{3}{c}{Losses in training and IO} & \multicolumn{3}{c}{Losses only in IO} \\
+ & \multicolumn{3}{c}{Applied only in training (no IO)} & \multicolumn{3}{c}{Applied in training and IO} & \multicolumn{3}{c}{Applied only in IO} \\
 \cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
-Losses & Dice (\%) $\uparrow$ & $|\Delta\mathrm{MTV}|$ (\%) $\downarrow$ & $|\Delta\mathrm{TLG}|$ (\%) $\downarrow$ & Dice (\%) $\uparrow$ & $|\Delta\mathrm{MTV}|$ (\%) $\downarrow$ & $|\Delta\mathrm{TLG}|$ (\%) $\downarrow$ & Dice (\%) $\uparrow$ & $|\Delta\mathrm{MTV}|$ (\%) $\downarrow$ & $|\Delta\mathrm{TLG}|$ (\%) $\downarrow$ \\
+Loss configuration & CT-organ Dice (\%) $\uparrow$ & $|\Delta\mathrm{MTV}|$ (\%) $\downarrow$ & $|\Delta\mathrm{TLG}|$ (\%) $\downarrow$ & CT-organ Dice (\%) $\uparrow$ & $|\Delta\mathrm{MTV}|$ (\%) $\downarrow$ & $|\Delta\mathrm{TLG}|$ (\%) $\downarrow$ & CT-organ Dice (\%) $\uparrow$ & $|\Delta\mathrm{MTV}|$ (\%) $\downarrow$ & $|\Delta\mathrm{TLG}|$ (\%) $\downarrow$ \\
 \midrule
 None & 75.5$\pm$4.7 & 10.3$\pm$9.5 & 12.5$\pm$11.1 & 80.2$\pm$4.2 & 11.3$\pm$11.9 & 14.5$\pm$14.1 & -- & -- & -- \\
-PET & 73.6$\pm$4.6$^{\ddagger}$ & 8.2$\pm$9.1$^{\dagger}$ & 9.8$\pm$10.1 & 77.7$\pm$4.8$^{\ddagger}$ & 8.2$\pm$10.1 & 10.3$\pm$10.2 & 78.6$\pm$4.4$^{\ddagger}{}^{*}$ & 9.3$\pm$11.6 & 11.8$\pm$11.7 \\
-Rigidity & 75.5$\pm$4.7 & 8.9$\pm$8.4$^{\dagger}$ & 11.0$\pm$10.3 & 79.6$\pm$4.2$^{\ddagger}$ & 9.2$\pm$10.2 & 10.6$\pm$13.4$^{\dagger}$ & 79.6$\pm$4.2$^{\ddagger}$ & 10.0$\pm$11.3 & 11.5$\pm$14.2$^{\dagger}$ \\
-PET + rigidity & 73.6$\pm$4.6$^{\ddagger}$ & 8.0$\pm$9.0$^{\dagger}$ & 9.8$\pm$10.9 & 77.3$\pm$4.9$^{\ddagger}$ & 7.9$\pm$9.7 & 10.3$\pm$10.4 & 78.3$\pm$4.4$^{\ddagger}{}^{*}$ & 8.7$\pm$10.7 & 11.3$\pm$11.2 \\
+PET-derived lesion & 73.6$\pm$4.6$^{\ddagger}$ & 8.2$\pm$9.1$^{\dagger}$ & 9.8$\pm$10.1 & 77.7$\pm$4.8$^{\ddagger}$ & 8.2$\pm$10.1 & 10.3$\pm$10.2 & 78.6$\pm$4.4$^{\ddagger}{}^{*}$ & 9.3$\pm$11.6 & 11.8$\pm$11.7 \\
+Bone rigidity & 75.5$\pm$4.7 & 8.9$\pm$8.4$^{\dagger}$ & 11.0$\pm$10.3 & 79.6$\pm$4.2$^{\ddagger}$ & 9.2$\pm$10.2 & 10.6$\pm$13.4$^{\dagger}$ & 79.6$\pm$4.2$^{\ddagger}$ & 10.0$\pm$11.3 & 11.5$\pm$14.2$^{\dagger}$ \\
+PET-derived lesion + bone rigidity & 73.6$\pm$4.6$^{\ddagger}$ & 8.0$\pm$9.0$^{\dagger}$ & 9.8$\pm$10.9 & 77.3$\pm$4.9$^{\ddagger}$ & 7.9$\pm$9.7 & 10.3$\pm$10.4 & $\boldsymbol{78.3\pm4.4}$$^{\ddagger}{}^{*}$ & $\boldsymbol{8.7\pm10.7}$ & $\boldsymbol{11.3\pm11.2}$ \\
 \bottomrule
 \end{tabular}}
 \end{table}

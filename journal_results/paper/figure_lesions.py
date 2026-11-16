@@ -38,9 +38,9 @@ CONDITIONS: Dict[str, Tuple[str, str, str]] = {
 }
 DISPLAY_NAMES = {
     "None": "None",
-    "PET": "PET preservation",
+    "PET": "PET-derived lesion",
     "Rigidity": "Bone rigidity",
-    "PET + rigidity": "PET preservation + bone rigidity",
+    "PET + rigidity": "PET-derived lesion + bone rigidity",
 }
 # markers as in figure_q2: block -> (with losses, without losses)
 MARKERS = (("s", "x"), ("o", "*"))
@@ -235,7 +235,7 @@ def main(metric: str) -> None:
     ]
     fig.legend(
         handles=loss_handles,
-        title="PET-preservation and bone-rigidity losses used",
+        title="PET-derived lesion and bone-rigidity losses used",
         loc="lower left",
         ncol=2,
         frameon=True,
@@ -247,7 +247,7 @@ def main(metric: str) -> None:
     )
     fig.legend(
         handles=placement_handles,
-        title="PET-preservation and bone-rigidity loss placement",
+        title="When losses are applied",
         loc="lower right",
         ncol=2,
         frameon=True,
@@ -296,23 +296,21 @@ def main(metric: str) -> None:
     n_patients = lesions["T1"]["case_id"].nunique()
     n_pairs = lesions["T1"][["case_id", "tp_moving"]].drop_duplicates().shape[0]
     if metric == "MTV":
-        caption = rf"""Per-lesion absolute metabolic tumor volume (MTV) change on the test set, stratified by lesion location and size.
-The analysis includes {n_lesions} lesions from {n_patients} patients and {n_pairs} pairs after excluding {n_excluded} components smaller than five voxels.
-Lesions are classified as soft tissue or bone-associated ($\geq50\,\%$ on bone) and as small ($<0.5$~ml), medium ($0.5$ to $<5$~ml), or large ($\geq5$~ml).
+        caption = rf"""Registration-induced absolute metabolic tumor volume (MTV) change per lesion on the test set, stratified by lesion location and size.
+Lesions are classified as soft tissue or bone-associated ($\geq50\,\%$ on bone) and as small ($<0.5$~mL), medium ($0.5$ to $<5$~mL), or large ($\geq5$~mL).
 Points show the median per-lesion $|\Delta\mathrm{{MTV}}|$.
-Panel (a) shows the network output, and panel (b) shows the result after instance optimization (IO) with the same PET-preservation and bone-rigidity loss configuration.
-Colors identify which PET-preservation and bone-rigidity losses are applied.
+Panel (a) shows the network output, and panel (b) shows the result after instance optimization (IO) with the same PET-derived lesion and bone-rigidity loss configuration.
+Colors identify which PET-derived lesion and bone-rigidity losses are applied.
 Squares denote the network output after training with the losses, and circles denote the result after subsequent IO with the same losses.
 For the configuration without either loss group, $\times$ denotes the network output and $\star$ denotes the result after IO.
 Error bars show 95\,\% confidence intervals from a patient-cluster bootstrap."""
     else:
-        caption = rf"""Per-lesion absolute total lesion glycolysis (TLG) change on the test set, stratified by location and size.
-The analysis includes {n_lesions} lesions from {n_patients} patients and {n_pairs} pairs after excluding {n_excluded} components smaller than five voxels.
+        caption = rf"""Registration-induced absolute total lesion glycolysis (TLG) change per lesion on the test set, stratified by location and size.
 Lesions are classified as soft-tissue or bone-associated, with bone association defined by at least 50\,\% overlap with bone.
-Size groups are small ($<0.5$~ml), medium ($0.5$ to $<5$~ml), and large ($\geq5$~ml).
+Size groups are small ($<0.5$~mL), medium ($0.5$ to $<5$~mL), and large ($\geq5$~mL).
 Points show the median per-lesion $|\Delta\mathrm{{TLG}}|$.
-Panel (a) shows the network output, and panel (b) shows the result after instance optimization (IO) with the same PET-preservation and bone-rigidity loss configuration.
-Colors identify which PET-preservation and bone-rigidity losses are applied.
+Panel (a) shows the network output, and panel (b) shows the result after instance optimization (IO) with the same PET-derived lesion and bone-rigidity loss configuration.
+Colors identify which PET-derived lesion and bone-rigidity losses are applied.
 Squares denote the network output after training with the losses, and circles denote the result after subsequent IO with the same losses.
 For the configuration without either loss group, $\times$ denotes the network output and $\star$ denotes the result after IO.
 Error bars show 95\,\% confidence intervals from a patient-cluster bootstrap."""

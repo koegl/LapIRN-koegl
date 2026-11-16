@@ -16,7 +16,7 @@ import common
 from common import METRIC_COLUMNS, fmt, two_sided
 
 ALPHA = 0.05
-REFERENCE = ("I5", "All PET terms")
+REFERENCE = ("I5", "All PET-derived lesion losses")
 # run -> label (the term that is switched off)
 RUNS: Dict[str, str] = {
     "L1": r"without $\mathcal{L}_{\mathrm{MTV}}$",
@@ -42,16 +42,17 @@ def main() -> None:
 
     rows = []
     for run, label in [REFERENCE, *RUNS.items()]:
-        cells = [label]
+        is_reference = run == REFERENCE[0]
+        cells = [rf"\textbf{{{label}}}" if is_reference else label]
         for metric in METRICS:
             _, _, scale, decimals, _ = METRIC_COLUMNS[metric]
             values = patients[run][metric].dropna() * scale
-            cells.append(
-                rf"{fmt(values.mean(), decimals)}$\pm${fmt(values.std(), decimals)}"
-                + marks[metric].get(run, "")
-            )
+            value = rf"{fmt(values.mean(), decimals)}$\pm${fmt(values.std(), decimals)}"
+            if is_reference:
+                value = rf"$\boldsymbol{{{fmt(values.mean(), decimals)}\pm{fmt(values.std(), decimals)}}}$"
+            cells.append(value + marks[metric].get(run, ""))
         rows.append(" & ".join(cells) + r" \\")
-        if run == REFERENCE[0]:
+        if is_reference:
             rows.append(r"\midrule")
 
     n = len(patients[REFERENCE[0]])
@@ -61,18 +62,18 @@ def main() -> None:
     n_pet_pairs = pair_rows["mtv_bias"].notna().sum()
     tex = rf"""\begin{{table}}[t]
 \centering
-\caption{{Diagnostic contribution analysis of each PET-preservation term in instance optimization (IO) on the test set.
-CT-organ Dice includes {n} patients and {n_pairs} pairs, whereas metabolic tumor volume (MTV) and total lesion glycolysis (TLG) include {n_pet} patients and {n_pet_pairs} pairs.
-The network is trained without PET-preservation losses and followed by IO with all PET-preservation terms or with one term removed.
+\caption{{Leave-one-out test-set analysis of PET-derived lesion losses during instance optimization (IO).
+The network is trained without PET-derived lesion losses and followed by IO with all PET-derived lesion losses or with one loss removed.
+Bold identifies the preselected full-loss configuration used as the comparison reference.
 Mean$\pm$standard deviation (SD) over patients.
-$^{{\dagger}}$/$^{{\ddagger}}$: significantly better/worse than with all terms (two-sided Wilcoxon signed-rank test on patient values, Holm-corrected over four comparisons within each column, $p<0.05$).
-This test-set analysis was not used to select a reduced PET-preservation objective.}}
+$^{{\dagger}}$/$^{{\ddagger}}$: significantly better/worse than with all four PET-derived lesion losses (two-sided Wilcoxon signed-rank test on patient values, Holm-corrected over four comparisons within each column, $p<0.05$).
+This test-set analysis was not used to select a reduced set of PET-derived lesion losses.}}
 \label{{tab:loo}}
 \scriptsize
 \setlength{{\tabcolsep}}{{3pt}}
 \begin{{tabular}}{{l{"c" * len(METRICS)}}}
 \toprule
-IO PET-preservation terms & {" & ".join(METRIC_COLUMNS[m][0] for m in METRICS)} \\
+IO PET-derived lesion losses & {" & ".join(METRIC_COLUMNS[m][0] for m in METRICS)} \\
 \midrule
 {chr(10).join(rows)}
 \bottomrule

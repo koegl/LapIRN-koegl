@@ -1,13 +1,13 @@
 """Experiment 2: rigidity weight sweep on the validation set -> PDF + LaTeX.
 
-T2 + PET IO with one rigidity penalty (Staring, Staring with erosion, per-bone
+T2 + PET IO with one rigidity loss (Staring, Staring with erosion, per-bone
 rigid fit) at x0.1 ... x100 of its calibrated reference weight
 (evaluation_official_scorer/rigidity_sweep/curve.csv, patient means, written
 by official_scorer/select_stage.py rigidity).
     columns: short-distance (5-15 mm) and long-distance (>= 15 mm) distortion
     within bones; rows: CT Dice and bone Dice
 One line per method through its weights; R1 (no rigidity) as a separate point;
-the weight chosen for the test set outlined; the CT Dice row also shows the
+the coefficient chosen for the test set outlined; the CT Dice row also shows the
 selection threshold (2 Dice points below R1).
 
     ../../.venv/bin/python figure_rigidity.py  ->  out/figures/rigidity.{pdf,tex}
@@ -42,7 +42,7 @@ X_AXES = (
 )
 Y_AXES = (
     ("dice_ct", r"CT-organ Dice (\%) $\uparrow$"),
-    ("bone_dice", r"Bone Dice (\%) $\uparrow$"),
+    ("bone_dice", r"CT-bone Dice (\%) $\uparrow$"),
 )
 REFERENCE_COLOR = "#0b0b0b"
 # weight-factor labels per panel: method -> ((x, y) offset of the largest
@@ -210,7 +210,7 @@ def main() -> None:
             markersize=6,
             markeredgecolor=TEXT,
             linestyle="",
-            label="chosen weight",
+            label="chosen coefficient",
         ),
     ]
     fig.legend(
@@ -229,16 +229,16 @@ def main() -> None:
     tex = r"""\begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/rigidity.pdf}
-\caption{Sweep of bone-rigidity weights on the validation set (26 patients, 38 pairs).
-The network was trained with the PET-preservation losses and followed by instance optimization (IO) with the PET-preservation terms and one bone-rigidity penalty at $0.1$ to $100$ times its calibrated reference weight.
+\caption{Sweep of bone-rigidity coefficients on the validation set.
+The network was trained with the PET-derived lesion losses and followed by instance optimization (IO) with the same losses and one bone-rigidity loss at $0.1$ to $100$ times its calibrated reference coefficient.
 The factors are shown at the ends of each line.
-The top row shows CT-organ Dice, and the bottom row shows bone Dice.
+The top row shows CT-organ Dice, and the bottom row shows CT-bone Dice.
 The left column shows distortion of short (5--15~mm) within-bone distances, and the right column shows distortion of long ($\geq15$~mm) distances.
 Distortion is the mean absolute relative change in distance between point pairs in the same bone.
-Color identifies the bone-rigidity penalty.
+Color identifies the bone-rigidity loss.
 The star denotes IO without bone rigidity.
 The dashed line in (a,~b) denotes the selection threshold two Dice points below the reference.
-The outlined marker denotes the weight chosen for the test set, which is the largest within the threshold up to $\times100$.
+The outlined marker denotes the coefficient chosen for the test set, which is the largest within the threshold up to $\times100$.
 Points are means over patients after averaging each patient's pairs.}
 \label{fig:rigidity}
 \end{figure}

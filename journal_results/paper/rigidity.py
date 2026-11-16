@@ -33,9 +33,9 @@ _VAL_OLD = {
 }
 # column -> (header, higher is better, scale, decimals)
 MEASURES: Dict[str, tuple] = {
-    "dice_ct": (r"CT Dice (\%)", True, 100.0, 1),
-    "bone_dice": (r"Bone Dice (\%)", True, 100.0, 1),
-    "soft_dice": (r"Soft-tissue Dice (\%)", True, 100.0, 1),
+    "dice_ct": (r"CT-organ Dice (\%)", True, 100.0, 1),
+    "bone_dice": (r"CT-bone Dice (\%)", True, 100.0, 1),
+    "soft_dice": (r"CT-soft-tissue Dice (\%)", True, 100.0, 1),
     "bre_mm": (r"Rigid-fit residual (mm)", False, 1.0, 2),
     "staring_energy_bone": (r"Staring energy", False, 1.0, 3),
     "dist_distortion_short": (r"Distortion short (\%)", False, 100.0, 2),

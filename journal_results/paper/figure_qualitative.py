@@ -48,9 +48,9 @@ CASE: Tuple[str, str, str] = ("0146", "01", "00")
 # trained without losses followed by IO with both losses ("Ours")
 RUN = "I7"
 RUN_LABEL = {
-    "T4": "our network (PET-preservation and bone-rigidity losses in training, no IO)",
-    "I4": "our network with PET-preservation and bone-rigidity losses in training and IO",
-    "I7": "our method (PET-preservation and bone-rigidity losses only in IO)",
+    "T4": "our network (PET-derived lesion and bone-rigidity losses in training, no IO)",
+    "I4": "our network with PET-derived lesion and bone-rigidity losses in training and IO",
+    "I7": "our method (PET-derived lesion and bone-rigidity losses only in IO)",
 }
 CT_WINDOW = (-400.0, 800.0)  # HU
 SUV_RANGE = (0.0, 8.0)  # PET, magma, no threshold
@@ -309,16 +309,16 @@ def main() -> None:
 \includegraphics[width=\textwidth]{{figures/qualitative.png}}
 \caption{{Anatomical alignment example from the test set, registered by {RUN_LABEL[RUN]}.
 One coronal slice is shown.
-Patient {case_id} was selected for its large between-image change in lesion volume ({lesions["fixed"].sum()} voxels at baseline and {lesions["moving"].sum()} at follow-up).
+Patient {case_id} was selected because total lesion volume differed greatly between baseline and follow-up ({lesions["fixed"].sum()} and {lesions["moving"].sum()} voxels, respectively).
 The example illustrates anatomical alignment and deformation.
-(a)~Fixed and (b)~moving CT images overlaid with the corresponding PET images (standardized uptake value (SUV) {SUV_RANGE[0]:g}--{SUV_RANGE[1]:g}, {100 * PET_ALPHA:.0f}\,\% opacity) and reference lesion contours (red).
+(a)~Fixed and (b)~moving CT images overlaid with the corresponding PET images ({SUV_RANGE[0]:g}--{SUV_RANGE[1]:g} SUV, {100 * PET_ALPHA:.0f}\,\% opacity) and ground-truth lesion contours (red).
 (c,~d)~Fixed CT image (green) overlaid with the moving CT image (magenta) before~(c) and after~(d) registration, with gray indicating agreement.
 (e,~f)~Organ masks that differ before~(e) and after~(f) registration.
 Green indicates that only the fixed mask is present, and magenta indicates that only the moving mask is present.
 Bright, medium, and dark shades denote bones, organs, and muscles.
 (g)~Jacobian determinant of the fixed-to-moving transformation.
 White is volume-preserving (1), blue is below 1, and red is above 1.
-Changes in the displayed warped anatomy have the opposite direction.
+In the displayed warped anatomy, values above one indicate compression and values below one indicate expansion.
 (h)~Warped moving CT image overlaid with the corresponding PET image and warped lesion contours.}}
 \label{{fig:qualitative}}
 \end{{figure}}

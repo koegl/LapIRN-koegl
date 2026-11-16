@@ -37,9 +37,9 @@ GROUPS = {
     "PET + rigidity": "#8b3fbf",
 }
 LOSS_LABELS = {
-    "PET": "PET preservation",
+    "PET": "PET-derived lesion",
     "Rigidity": "Bone rigidity",
-    "PET + rigidity": "PET preservation + bone rigidity",
+    "PET + rigidity": "PET-derived lesion + bone rigidity",
 }
 # (losses used, where they act) -> run; "net" = only in training (no IO),
 # "both" = in training and IO, "io" = only in IO; for None: without / with IO
@@ -190,9 +190,9 @@ def main() -> None:
 
     loss_labels = {
         "None": "None",
-        "PET": "PET preservation",
+        "PET": "PET-derived lesion",
         "Rigidity": "Bone rigidity",
-        "PET + rigidity": "PET preservation + bone rigidity",
+        "PET + rigidity": "PET-derived lesion + bone rigidity",
     }
     loss_handles = [
         Line2D(
@@ -266,7 +266,7 @@ def main() -> None:
     )
     fig.legend(
         handles=loss_handles,
-        title="PET-preservation and bone-rigidity losses used",
+        title="PET-derived lesion and bone-rigidity losses used",
         ncol=2,
         loc="lower left",
         bbox_to_anchor=(0.018, 1.0135),
@@ -274,7 +274,7 @@ def main() -> None:
     )
     fig.legend(
         handles=placement_handles,
-        title="PET-preservation and bone-rigidity loss placement",
+        title="When losses are applied",
         ncol=2,
         loc="lower right",
         bbox_to_anchor=(0.98, 0.965),
@@ -306,11 +306,10 @@ def main() -> None:
     tex = rf"""\begin{{figure}}[t]
 \centering
 \includegraphics[width=\textwidth]{{figures/q2.pdf}}
-\caption{{Effect of the PET-preservation and bone-rigidity losses and of where they act on the test set: (a) metabolic tumor volume (MTV) change and (b) total lesion glycolysis (TLG) change against CT-organ Dice.
-CT-organ Dice includes {n} patients and {n_pairs} pairs, while MTV and TLG include {n_pet} patients and {n_pet_pairs} pairs.
-Colors identify which PET-preservation and bone-rigidity losses are used, including the configuration without either loss group.
+\caption{{Effect of the PET-derived lesion and bone-rigidity losses and of where they act on the test set: registration-induced changes in (a) metabolic tumor volume (MTV) and (b) total lesion glycolysis (TLG) against CT-organ Dice.
+Colors identify which PET-derived lesion and bone-rigidity losses are used, including the configuration without either loss group.
 Markers identify where the losses act.
-A square denotes the network output after training with the losses, a filled circle denotes subsequent instance optimization (IO) with the same losses, and a filled triangle denotes IO using a network trained without these losses.
+A square denotes the network output after training with the losses, a triangle denotes instance optimization (IO) using a network trained without these losses, and a circle denotes applying the losses during both network training and IO.
 For the configuration without either loss group, $\times$ denotes the network output and $\star$ denotes the result after IO.
 Lines connect configurations with the same loss configuration.
 Each point is the mean over patients after first averaging over image pairs within each patient.

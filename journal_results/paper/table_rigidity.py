@@ -1,13 +1,13 @@
-"""Experiment 2: rigidity penalties compared -> LaTeX table.
+"""Experiment 2: rigidity losses compared -> LaTeX table.
 
 Rows: R1 (no rigidity) and R2-R4 at the weights chosen on val (rigidity.py).
 Columns: alignment (CT, bone, soft-tissue Dice), rigidity measured three ways
-(residual of a per-bone rigid fit, the measure the rigid-fit penalty optimizes;
+(residual of a per-bone rigid fit, the measure the rigid-fit loss optimizes;
 deviation of det J from 1 and of J from orthonormality, the measures the
-Staring penalty optimizes; distance distortion, optimized by neither), NDV in
+Staring loss optimizes; distance distortion, optimized by neither), NDV in
 bone, and preservation. Mean +- SD over patients; marks vs. R1 (two-sided
-Wilcoxon on patient values, Holm over the three penalties per column). The
-pairwise tests between the penalties (Holm over the three pairs per column),
+Wilcoxon on patient values, Holm over the three losses per column). The
+pairwise tests between the losses (Holm over the three pairs per column),
 for the text, go to out/tables/rigidity_pairwise.txt.
 
 A transposed table with all measures (appendix; rows = measures, columns =
@@ -35,22 +35,18 @@ GROUPS = (
             "ndv_bone_percent",
         ),
     ),
-    ("Preservation", ("mtv_bias", "tlg_bias")),
+    ("Registration-induced MTV and TLG change", ("mtv_bias", "tlg_bias")),
 )
 
 
-# appendix table: all measures, one row each
+# appendix table: primary measures, one row each
 FULL_GROUPS = (
     (
         "Alignment",
         (
             "dice_ct",
-            "hd95",
             "bone_dice",
-            "bone_hd95",
             "soft_dice",
-            "soft_hd95",
-            "near_bone_soft_dice",
         ),
     ),
     (
@@ -58,20 +54,17 @@ FULL_GROUPS = (
         (
             "bre_mm",
             "staring_energy_bone",
-            "staring_properness_bone",
-            "staring_orthonormality_bone",
-            "staring_affinity_bone",
             "dist_distortion_short",
             "dist_distortion_long",
         ),
     ),
-    ("Regularity", ("ndv_percent", "ndv_bone_percent", "ndv_band_percent")),
-    ("Preservation", ("mtv_bias", "tlg_bias")),
+    ("Regularity", ("ndv_percent", "ndv_bone_percent")),
+    ("Registration-induced MTV and TLG change", ("mtv_bias", "tlg_bias")),
 )
 
 
 def marks_vs_reference(patients, columns) -> dict:
-    """(run, column) -> dagger / double dagger vs. R1 (Holm over the penalties)."""
+    """(run, column) -> dagger / double dagger vs. R1 (Holm over the losses)."""
     marks = {}
     for column in columns:
         higher = MEASURES[column][1]
@@ -112,18 +105,15 @@ def full_table(patients) -> str:
     body = "\n".join(rows)
     runs = " & ".join(RUNS.values())
     n = len(patients["R1"])
-    return rf"""\begin{{table}}[t]
+    return rf"""\begin{{table}}[H]
 \centering
 \caption{{Bone-rigidity comparison on the test set.
-The network was trained with the PET-preservation losses and followed by instance optimization (IO) with the PET-preservation terms and one validation-selected bone-rigidity penalty.
-Alignment and bone-rigidity measures include {n} patients and 38 pairs, whereas PET-preservation measures include 26 patients and 30 pairs.
-Bone rigidity: residual of a rigid fit to each bone (minimized by the rigid-fit penalty), Staring energy (minimized by the Staring penalty), and distortion of short (5--15~mm) and long ($\geq15$~mm) within-bone distances (minimized by neither).
-HD95 denotes the 95th-percentile Hausdorff distance over bones and soft-tissue organs.
-Near-bone soft tissue denotes soft-tissue organs within three voxels of a bone.
+The network was trained with the PET-derived lesion losses and followed by instance optimization (IO) with the same losses and one validation-selected bone-rigidity loss.
+Bone rigidity: residual of a rigid fit to each bone (minimized by the rigid-fit loss), Staring energy (minimized by the Staring loss), and distortion of short (5--15~mm) and long ($\geq15$~mm) within-bone distances (minimized by neither).
 Staring energy is the sum of its properness, orthonormality, and affinity terms on the whole bone.
-NDV denotes non-diffeomorphic volume, ppm parts per million, and the bone band a three-voxel band around the bones.
+NDV denotes non-diffeomorphic volume and ppm parts per million.
 Values are mean$\pm$standard deviation (SD) over patients.
-$^{{\dagger}}$/$^{{\ddagger}}$ denote significantly better/worse results than without bone rigidity (two-sided Wilcoxon signed-rank test on patient values, Holm-corrected over the three penalties per row, $p<0.05$).}}
+$^{{\dagger}}$/$^{{\ddagger}}$ denote significantly better/worse results than without bone rigidity (two-sided Wilcoxon signed-rank test on patient values, Holm-corrected over the three losses per row, $p<0.05$).}}
 \label{{tab:rigidity_full}}
 \resizebox{{\textwidth}}{{!}}{{%
 \begin{{tabular}}{{l{"c" * len(RUNS)}}}
@@ -181,14 +171,14 @@ def main() -> None:
     n = len(patients["R1"])
     tex = rf"""\begin{{table}}[t]
 \centering
-\caption{{Bone-rigidity penalties compared ({rigidity.split_label()}, {n} patients): network trained with the PET-preservation losses, IO with the PET-preservation terms and one bone-rigidity penalty at the weight chosen on the validation set. Bone rigidity is measured in three ways: the residual of a rigid fit to each bone (the quantity the rigid-fit penalty minimizes), the Staring energy, i.e.\ the Staring penalty (properness, orthonormality, and affinity) on the whole bone (the quantity the Staring penalty minimizes), and the distortion of short (5--15~mm) and long ($\geq$15~mm) within-bone distances (minimized by neither). Mean$\pm$SD over patients. $^{{\dagger}}$/$^{{\ddagger}}$: significantly better/worse than without bone rigidity (two-sided Wilcoxon signed-rank test on patient values, Holm-corrected over the three penalties per column, $p<0.05$).}}
+\caption{{Bone-rigidity losses compared on the test set ({rigidity.split_label()}): network trained with the PET-derived lesion losses, IO with the same losses and one bone-rigidity loss at the coefficient chosen on the validation set. Bone rigidity is measured in three ways: the residual of a rigid fit to each bone (the quantity the rigid-fit loss minimizes), the Staring energy, i.e.\ the Staring loss (properness, orthonormality, and affinity) on the whole bone (the quantity the Staring loss minimizes), and the distortion of short (5--15~mm) and long ($\geq$15~mm) within-bone distances (minimized by neither). Mean$\pm$SD over patients. $^{{\dagger}}$/$^{{\ddagger}}$: significantly better/worse than without bone rigidity (two-sided Wilcoxon signed-rank test on patient values, Holm-corrected over the three losses per column, $p<0.05$).}}
 \label{{tab:rigidity}}
 \resizebox{{\textwidth}}{{!}}{{%
 \begin{{tabular}}{{l{"c" * len(columns)}}}
 \toprule
  & {header_groups} \\
 {cmid}
-Bone-rigidity penalty & {header} \\
+Bone-rigidity loss & {header} \\
 \midrule
 {body}
 \bottomrule
@@ -208,7 +198,7 @@ Bone-rigidity penalty & {header} \\
 
 
 def pairwise(patients, columns) -> str:
-    """Pairwise tests between the three penalties, for the text: mean
+    """Pairwise tests between the three losses, for the text: mean
     difference (a - b, display units) and two-sided Wilcoxon p, Holm over the
     three pairs per column."""
     pairs = list(itertools.combinations(list(RUNS)[1:], 2))
