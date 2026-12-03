@@ -21,7 +21,7 @@ import evaluate
 
 # run -> row label (network; IO without / with PET losses)
 RUNS = {
-    "T1": "Network only",
+    "T1": "Before IO",
     "I1": r"+ IO, PET $\times$0",
     "I5": r"+ IO, PET $\times$0.1 (tuned)",
     "W1": r"+ IO, PET $\times$1",

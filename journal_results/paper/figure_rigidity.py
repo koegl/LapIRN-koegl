@@ -31,9 +31,9 @@ CALIBRATION = (
 )
 # method -> (label, color); categorical slots 1-3 of the reference palette
 METHODS = {
-    "staring": ("Staring", "#eb6834"),
-    "staring_eroded": ("Staring + erosion", "#1baf7a"),
-    "kabsch": ("Per-bone rigid fit", "#2a78d6"),
+    "staring": (r"\textit{Staring}", "#eb6834"),
+    "staring_eroded": (r"\textit{Staring + erosion}", "#1baf7a"),
+    "kabsch": (r"\textit{Per-bone rigid fit}", "#2a78d6"),
 }
 # columns: distortion; rows: accuracy (grid of all combinations)
 X_AXES = (
@@ -229,17 +229,13 @@ def main() -> None:
     tex = r"""\begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/rigidity.pdf}
-\caption{Sweep of bone-rigidity coefficients on the validation set.
+\caption{Sweep of bone-rigidity coefficients on the validation set (Sec.~\ref{sect:res_rigidity}).
 The network was trained with the PET-derived lesion losses and followed by instance optimization (IO) with the same losses and one bone-rigidity loss at $0.1$ to $100$ times its calibrated reference coefficient.
-The factors are shown at the ends of each line.
-The top row shows CT-organ Dice, and the bottom row shows CT-bone Dice.
-The left column shows distortion of short (5--15~mm) within-bone distances, and the right column shows distortion of long ($\geq15$~mm) distances.
-Distortion is the mean absolute relative change in distance between point pairs in the same bone.
-Color identifies the bone-rigidity loss.
-The star denotes IO without bone rigidity.
-The dashed line in (a,~b) denotes the selection threshold two Dice points below the reference.
-The outlined marker denotes the coefficient chosen for the test set, which is the largest within the threshold up to $\times100$.
-Points are means over patients after averaging each patient's pairs.}
+Rows show CT-organ and CT-bone Dice, while columns show mean relative distortion of short (5--15~mm) and long ($\geq15$~mm) distances within the same bone.
+Colors distinguish the bone-rigidity losses, lines connect coefficient settings, and the star shows IO without bone rigidity.
+The dashed line marks the two-point CT-organ Dice selection threshold, and outlined markers identify the coefficients selected for test-set evaluation.
+Points are patient-level means.
+At comparable CT-organ Dice, \textit{Per-bone rigid fit} reduced within-bone distance distortion more than \textit{Staring}.}
 \label{fig:rigidity}
 \end{figure}
 """

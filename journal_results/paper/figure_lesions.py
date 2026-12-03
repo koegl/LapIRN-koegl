@@ -220,7 +220,7 @@ def main(metric: str) -> None:
             color=MUTED,
             markersize=6,
             markeredgewidth=1.0,
-            label="No losses, network output",
+            label="No losses, before IO",
         ),
         Line2D(
             [],
@@ -296,24 +296,19 @@ def main(metric: str) -> None:
     n_patients = lesions["T1"]["case_id"].nunique()
     n_pairs = lesions["T1"][["case_id", "tp_moving"]].drop_duplicates().shape[0]
     if metric == "MTV":
-        caption = rf"""Registration-induced absolute metabolic tumor volume (MTV) change per lesion on the test set, stratified by lesion location and size.
+        caption = rf"""Registration-induced absolute metabolic tumor volume (MTV) change per lesion on the test set, stratified by lesion location and size (Sec.~\ref{{sect:res_lesions}}).
 Lesions are classified as soft tissue or bone-associated ($\geq50\,\%$ on bone) and as small ($<0.5$~mL), medium ($0.5$ to $<5$~mL), or large ($\geq5$~mL).
-Points show the median per-lesion $|\Delta\mathrm{{MTV}}|$.
-Panel (a) shows the network output, and panel (b) shows the result after instance optimization (IO) with the same PET-derived lesion and bone-rigidity loss configuration.
-Colors identify which PET-derived lesion and bone-rigidity losses are applied.
-Squares denote the network output after training with the losses, and circles denote the result after subsequent IO with the same losses.
-For the configuration without either loss group, $\times$ denotes the network output and $\star$ denotes the result after IO.
-Error bars show 95\,\% confidence intervals from a patient-cluster bootstrap."""
+Panels compare median per-lesion $|\Delta\mathrm{{MTV}}|$ before (a) and after (b) instance optimization (IO), with colors identifying the applied loss groups and marker shapes distinguishing the training and IO results.
+Error bars show 95\,\% confidence intervals from a patient-cluster bootstrap.
+Small lesions generally had the largest relative MTV changes.
+PET-derived lesion losses reduced these changes across bone and soft tissue, while bone rigidity mainly benefited bone-associated lesions."""
     else:
         caption = rf"""Registration-induced absolute total lesion glycolysis (TLG) change per lesion on the test set, stratified by location and size.
 Lesions are classified as soft-tissue or bone-associated, with bone association defined by at least 50\,\% overlap with bone.
 Size groups are small ($<0.5$~mL), medium ($0.5$ to $<5$~mL), and large ($\geq5$~mL).
-Points show the median per-lesion $|\Delta\mathrm{{TLG}}|$.
-Panel (a) shows the network output, and panel (b) shows the result after instance optimization (IO) with the same PET-derived lesion and bone-rigidity loss configuration.
-Colors identify which PET-derived lesion and bone-rigidity losses are applied.
-Squares denote the network output after training with the losses, and circles denote the result after subsequent IO with the same losses.
-For the configuration without either loss group, $\times$ denotes the network output and $\star$ denotes the result after IO.
-Error bars show 95\,\% confidence intervals from a patient-cluster bootstrap."""
+Panels compare median per-lesion $|\Delta\mathrm{{TLG}}|$ before (a) and after (b) instance optimization (IO), with colors identifying the applied loss groups and marker shapes distinguishing the training and IO results.
+Error bars show 95\,\% confidence intervals from a patient-cluster bootstrap.
+Small lesions generally had the largest relative TLG changes, following the MTV pattern described in Sec.~\ref{{sect:res_lesions}}."""
     tex = rf"""\begin{{figure}}[t]
 \centering
 \includegraphics[width=\textwidth]{{figures/{name_out}.pdf}}

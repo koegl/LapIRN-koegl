@@ -170,13 +170,13 @@ def main() -> None:
     tex = rf"""\begin{{figure}}[t]
 \centering
 \includegraphics[width=\textwidth]{{figures/rigidity_measures.pdf}}
-\caption{{Bone-rigidity measures on the test set.
+\caption{{Bone-rigidity measures on the test set (Sec.~\ref{{sect:res_rigidity}}).
 The network was trained with the PET-derived lesion losses and followed by instance optimization (IO) with the same losses and one validation-selected bone-rigidity loss.
-(a)~Bone rigidity relative to IO without bone rigidity (dashed, 100\,\%): residual of a rigid fit to each bone, Staring energy (properness, orthonormality, and affinity) on the whole bone, and distortion of short (5--15~mm) and long ($\geq15$~mm) within-bone distances.
-(b)~Change of CT-organ, CT-bone, and CT-soft-tissue Dice relative to IO without bone rigidity.
-Color and marker shape identify the bone-rigidity loss.
-Points are means over patients after averaging each patient's pairs.
-Bars are 95\,\% patient-bootstrap confidence intervals.}}
+Panel (a) compares within-bone rigidity using rigid-fit residual, Staring energy, and short- and long-distance distortion, each relative to IO without bone rigidity (dashed line).
+Panel (b) shows changes in CT-organ, CT-bone, and CT-soft-tissue Dice against the same reference.
+Colors and markers distinguish the three bone-rigidity losses.
+Points are patient-level means with 95\,\% patient-bootstrap confidence intervals.
+All three losses improved within-bone rigidity but reduced CT-bone Dice, with \textit{{Per-bone rigid fit}} giving the lowest distance distortion.}}
 \label{{fig:rigidity_measures}}
 \end{{figure}}
 """

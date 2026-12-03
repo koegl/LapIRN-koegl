@@ -243,7 +243,7 @@ def main() -> None:
             color=MUTED,
             markersize=6,
             markeredgewidth=1.0,
-            label="No losses, network output",
+            label="No losses, before IO",
         ),
         Line2D(
             [],
@@ -306,14 +306,11 @@ def main() -> None:
     tex = rf"""\begin{{figure}}[t]
 \centering
 \includegraphics[width=\textwidth]{{figures/q2.pdf}}
-\caption{{Effect of the PET-derived lesion and bone-rigidity losses and of where they act on the test set: registration-induced changes in (a) metabolic tumor volume (MTV) and (b) total lesion glycolysis (TLG) against CT-organ Dice.
-Colors identify which PET-derived lesion and bone-rigidity losses are used, including the configuration without either loss group.
-Markers identify where the losses act.
-A square denotes the network output after training with the losses, a triangle denotes instance optimization (IO) using a network trained without these losses, and a circle denotes applying the losses during both network training and IO.
-For the configuration without either loss group, $\times$ denotes the network output and $\star$ denotes the result after IO.
-Lines connect configurations with the same loss configuration.
-Each point is the mean over patients after first averaging over image pairs within each patient.
-Uncertainty and significance tests are reported in Table~\ref{{tab:ablations}}.}}
+\caption{{Effect of PET-derived lesion and bone-rigidity losses on registration-induced changes in (a) metabolic tumor volume (MTV) and (b) total lesion glycolysis (TLG), plotted against CT-organ Dice on the test set (Secs.~\ref{{sect:res_q1}} and~\ref{{sect:res_q2}}).
+Colors distinguish the loss groups, while marker shapes distinguish their application during training, instance optimization (IO), or both.
+Separate symbols show the no-loss reference before and after IO.
+Uncertainty and significance tests are reported in Table~\ref{{tab:ablations}}.
+Applying both loss groups only during IO yielded higher CT-organ Dice than applying them at both phases, without a detected difference in MTV or TLG change.}}
 \label{{fig:q2}}
 \end{{figure}}
 """

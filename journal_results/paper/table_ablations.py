@@ -111,7 +111,7 @@ def main() -> None:
     )
     tex = rf"""\begin{{table}}[H]
 \centering
-\caption{{Effect of the PET-derived lesion and bone-rigidity losses and of where they act on the test set, with numerical values from Fig.~\ref{{fig:q2}}.
+\caption{{Effect of the PET-derived lesion and bone-rigidity losses and of where they act on the test set, with numerical values from Fig.~\ref{{fig:q2}} (Secs.~\ref{{sect:res_q1}} and~\ref{{sect:res_q2}}).
 The left block shows each network without instance optimization (IO).
 The middle block shows the same network followed by IO with the same loss configuration.
 The right block shows the network trained without either loss group followed by IO with the stated configuration.

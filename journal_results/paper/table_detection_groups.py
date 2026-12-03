@@ -30,7 +30,7 @@ def main() -> None:
         "0\\,% coverage, partly covered less than 50\\,%, and covered at least 50\\,%. "
         "The network is trained without PET-derived lesion losses. PET $\\times0$ denotes IO without "
         "PET-derived lesion losses, PET $\\times0.1$ the tuned coefficients, and PET $\\times1$ the coefficients used "
-        "in network training. Values are percentage changes in the summed volume or uptake of each group "
+        "in network training. Values are percentage MTV or TLG changes calculated across lesions in each group "
         "relative to the unwarped moving image, averaged over patients after averaging eligible image pairs."
     )
     detection.write(detection.table(cells, groups, caption, "tab:detection_groups"), "detection_groups")

@@ -37,11 +37,11 @@ def main() -> None:
         "optimization (IO). Missed denotes 0\\,% coverage, partly covered less than 50\\,%, and covered at "
         "least 50\\,%. The network is trained without PET-derived lesion losses. "
         "PET $\\times0$ denotes IO without PET-derived lesion losses, PET $\\times0.1$ the tuned coefficients, "
-        "and PET $\\times1$ the coefficients used in network training. A group's contribution is the percentage "
-        "image-level change obtained by summing the registration-induced differences only for lesions in that group, averaged over patients after "
+        "and PET $\\times1$ the coefficients used in network training. A group's percentage-point contribution "
+        "to MTV or TLG change across all lesions is calculated from the registration-induced differences for lesions in that group, averaged over patients after "
         "averaging eligible image pairs. "
-        "All denotes the evaluation metric. The contributions can sum to more than the evaluation metric "
-        "because changes in different groups can cancel."
+        "All denotes the evaluation metric. The group contributions can sum to more than the all-lesion metric "
+        "because signed MTV or TLG changes in different groups can cancel."
     )
     detection.write(detection.table(cells, GROUPS, caption, "tab:detection_contributions"), "detection_contributions")
 

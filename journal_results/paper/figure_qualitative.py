@@ -307,19 +307,11 @@ def main() -> None:
     tex = rf"""\begin{{figure}}[p]
 \centering
 \includegraphics[width=\textwidth]{{figures/qualitative.png}}
-\caption{{Anatomical alignment example from the test set, registered by {RUN_LABEL[RUN]}.
-One coronal slice is shown.
-Patient {case_id} was selected because total lesion volume differed greatly between baseline and follow-up ({lesions["fixed"].sum()} and {lesions["moving"].sum()} voxels, respectively).
-The example illustrates anatomical alignment and deformation.
-(a)~Fixed and (b)~moving CT images overlaid with the corresponding PET images ({SUV_RANGE[0]:g}--{SUV_RANGE[1]:g} SUV, {100 * PET_ALPHA:.0f}\,\% opacity) and ground-truth lesion contours (red).
-(c,~d)~Fixed CT image (green) overlaid with the moving CT image (magenta) before~(c) and after~(d) registration, with gray indicating agreement.
-(e,~f)~Organ masks that differ before~(e) and after~(f) registration.
-Green indicates that only the fixed mask is present, and magenta indicates that only the moving mask is present.
-Bright, medium, and dark shades denote bones, organs, and muscles.
-(g)~Jacobian determinant of the fixed-to-moving transformation.
-White is volume-preserving (1), blue is below 1, and red is above 1.
-In the displayed warped anatomy, values above one indicate compression and values below one indicate expansion.
-(h)~Warped moving CT image overlaid with the corresponding PET image and warped lesion contours.}}
+\caption{{Anatomical alignment example from the test set, registered by {RUN_LABEL[RUN]} (Sec.~\ref{{sect:res_q2}}).
+One coronal slice is shown for a patient whose lesion volume differed greatly between baseline and follow-up ({lesions["fixed"].sum()} versus {lesions["moving"].sum()} voxels).
+Panels (a, b) show fixed and moving CT/PET with ground-truth lesion contours; (c--f) compare image and organ-mask alignment before and after registration, with green and magenta indicating unmatched regions.
+Panel (g) shows local shrinkage and expansion through the Jacobian determinant, and (h) shows the warped CT/PET and lesion contours.
+Registration substantially improved organ alignment while keeping the warped lesion contours within the corresponding bones.}}
 \label{{fig:qualitative}}
 \end{{figure}}
 """

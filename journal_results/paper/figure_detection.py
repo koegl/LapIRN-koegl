@@ -212,15 +212,13 @@ def main() -> None:
     tex = rf"""\begin{{figure}}[t]
 \centering
 \includegraphics[width=\textwidth]{{figures/detection.pdf}}
-\caption{{Effect of predicted lesion coverage on registration-induced metabolic tumor volume (MTV) and total lesion glycolysis (TLG) change on the test set.
-The predicted mask used during instance optimization (IO) defines three groups: missed (0\,\% coverage), partly covered ($<50\,\%$), and covered ($\geq50\,\%$).
-The groups contain 214, 155, and 1066 lesions and account for 6\,\%, 6\,\%, and 88\,\% of total lesion volume, respectively.
-The network is trained without PET-derived lesion losses.
-For IO, PET $\times0$ denotes no PET-derived lesion losses, PET $\times0.1$ the validation-selected coefficients, and PET $\times1$ the training coefficients.
-Panels (a) and (c) show the absolute change within each coverage group, with the all-lesion evaluation metric shown by the black dashed line.
-Panels (b) and (d) show each group's contribution to the image-level change.
-Values are means over patients after averaging eligible image pairs within each patient.
-The stacked contributions can exceed the black evaluation value because opposing signed changes cancel in the image total.}}
+\caption{{Effect of predicted lesion coverage on registration-induced metabolic tumor volume (MTV) and total lesion glycolysis (TLG) change on the test set (Sec.~\ref{{sect:res_detection}}).
+Ground-truth lesions are grouped by their coverage in the predicted mask used during instance optimization (IO): missed (0\,\%), partly covered ($>0$ but $<50\,\%$), and covered ($\geq50\,\%$).
+The network is trained without either loss group, and IO is shown with three PET-derived lesion loss coefficient scales.
+Panels (a, c) show absolute MTV and TLG changes within each group, while panels (b, d) show each group's contribution to the image-level changes.
+Dashed lines indicate values across all lesions.
+Values are patient-level means after averaging eligible image pairs.
+Missed lesions accounted for only 6\,\% of lesion volume but contributed more than half of the image-level MTV and TLG changes, partly because signed changes in different groups cancel.}}
 \label{{fig:detection}}
 \end{{figure}}
 """

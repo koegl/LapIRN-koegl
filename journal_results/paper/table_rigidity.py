@@ -107,13 +107,13 @@ def full_table(patients) -> str:
     n = len(patients["R1"])
     return rf"""\begin{{table}}[H]
 \centering
-\caption{{Bone-rigidity comparison on the test set.
+\caption{{Bone-rigidity comparison on the test set (Sec.~\ref{{sect:res_rigidity}}).
 The network was trained with the PET-derived lesion losses and followed by instance optimization (IO) with the same losses and one validation-selected bone-rigidity loss.
-Bone rigidity: residual of a rigid fit to each bone (minimized by the rigid-fit loss), Staring energy (minimized by the Staring loss), and distortion of short (5--15~mm) and long ($\geq15$~mm) within-bone distances (minimized by neither).
+Bone rigidity is assessed by the residual of a rigid fit to each bone, the Staring energy, and distortion of short (5--15~mm) and long ($\geq$15~mm) within-bone distances.
 Staring energy is the sum of its properness, orthonormality, and affinity terms on the whole bone.
 NDV denotes non-diffeomorphic volume and ppm parts per million.
-Values are mean$\pm$standard deviation (SD) over patients.
-$^{{\dagger}}$/$^{{\ddagger}}$ denote significantly better/worse results than without bone rigidity (two-sided Wilcoxon signed-rank test on patient values, Holm-corrected over the three losses per row, $p<0.05$).}}
+ Values are mean$\pm$standard deviation (SD) over patients.
+ $^{{\dagger}}$/$^{{\ddagger}}$ denote significantly better/worse results than without bone rigidity (two-sided Wilcoxon signed-rank test on patient values, Holm-corrected over the three losses per row, $p<0.05$).}}
 \label{{tab:rigidity_full}}
 \resizebox{{\textwidth}}{{!}}{{%
 \begin{{tabular}}{{l{"c" * len(RUNS)}}}

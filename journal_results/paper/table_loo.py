@@ -62,7 +62,7 @@ def main() -> None:
     n_pet_pairs = pair_rows["mtv_bias"].notna().sum()
     tex = rf"""\begin{{table}}[t]
 \centering
-\caption{{Leave-one-out test-set analysis of PET-derived lesion losses during instance optimization (IO).
+\caption{{Leave-one-out test-set analysis of PET-derived lesion losses during instance optimization (IO) (Sec.~\ref{{sect:res_loo}}).
 The network is trained without PET-derived lesion losses and followed by IO with all PET-derived lesion losses or with one loss removed.
 Bold identifies the preselected full-loss configuration used as the comparison reference.
 Mean$\pm$standard deviation (SD) over patients.

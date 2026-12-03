@@ -108,7 +108,7 @@ def main() -> None:
     n_pet_pairs = pairs[OURS]["mtv_bias"].notna().sum()
     tex = rf"""\begin{{table}}[t]
 \centering
-\caption{{Comparison with baselines on the test set.
+\caption{{Comparison with baselines on the test set (Sec.~\ref{{sect:res_q2}}).
 Values are mean$\pm$standard deviation (SD) over patients.
 HD95 denotes the 95th-percentile Hausdorff distance, MTV metabolic tumor volume, TLG total lesion glycolysis, NDV non-diffeomorphic volume, and ppm parts per million.
 Rank is the descriptive challenge composite rank with its 95\,\% patient-bootstrap interval.

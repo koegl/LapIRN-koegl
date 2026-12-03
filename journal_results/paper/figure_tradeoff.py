@@ -282,7 +282,7 @@ def main() -> None:
                 markersize=3,
             ),
         ]
-        names += [f"{mask}, network output", f"{mask}, after IO"]
+        names += [f"{mask}, before IO", f"{mask}, after IO"]
     handles.append(
         plt.Line2D([], [], color=GT_MASK_COLOR, marker="*", markersize=9, linestyle="")
     )
@@ -309,14 +309,14 @@ def main() -> None:
     tex = rf"""\begin{{figure}}[t]
 \centering
 \includegraphics[width=\textwidth]{{figures/tradeoff.pdf}}
-\caption{{Effect of the PET-derived lesion loss coefficient during instance optimization (IO) on the test set: (a) CT-organ Dice and registration-induced changes in (b) metabolic tumor volume (MTV) and (c) total lesion glycolysis (TLG).
-The network trained without PET-derived lesion or bone-rigidity losses is followed by IO without bone rigidity and with all PET-derived lesion loss coefficients scaled by the stated factor, where 0 denotes no PET-derived lesion losses and 1 the training-derived coefficients.
-Metrics are computed on the predicted organ and lesion masks optimized during IO (orange squares) and on the ground-truth organ and lesion masks (blue circles).
-Solid curves show the results after IO, and dashed lines show the network output before IO.
-The outlined point and dotted line identify the operating point selected on the validation set.
-Black stars show IO performed with ground-truth instead of predicted lesion masks at $\times0.1$ and $\times1$, evaluated on the ground-truth organ and lesion masks.
-The isolated black stars are shown without confidence intervals.
-Curves show means over patients after averaging eligible pairs, and their bands show 95\,\% patient-bootstrap confidence intervals.}}
+\caption{{Effect of the PET-derived lesion loss coefficient during instance optimization (IO) on the test set: (a) CT-organ Dice and registration-induced changes in (b) metabolic tumor volume (MTV) and (c) total lesion glycolysis (TLG) (Sec.~\ref{{sect:res_tradeoff}}).
+The network trained without either loss group is followed by IO without bone rigidity while all PET-derived lesion loss coefficients are scaled together.
+Colors and markers distinguish measurements on the predicted masks used during IO from those on ground-truth masks.
+Line styles distinguish results before and after IO.
+Outlined markers identify the validation-selected setting, and black stars show IO using ground-truth lesion masks.
+Curves show patient-level means with 95\,\% patient-bootstrap confidence bands.
+The isolated black stars have no confidence intervals.
+Stronger losses nearly eliminated MTV change on predicted masks but improved MTV and TLG preservation on ground-truth masks only modestly, while reducing CT-organ Dice.}}
 \label{{fig:tradeoff}}
 \end{{figure}}
 """

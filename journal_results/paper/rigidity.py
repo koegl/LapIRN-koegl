@@ -18,9 +18,9 @@ import common
 SOURCE = "test"
 RUNS: Dict[str, str] = {
     "R1": "No bone rigidity",
-    "R2": r"Staring ($\times$3)",
-    "R3": r"Staring + erosion ($\times$100)",
-    "R4": r"Per-bone rigid fit ($\times$100)",
+    "R2": r"\textit{Staring} ($\times$3)",
+    "R3": r"\textit{Staring + erosion} ($\times$100)",
+    "R4": r"\textit{Per-bone rigid fit} ($\times$100)",
 }
 # run -> color (as figure_rigidity.py; R1 neutral)
 COLORS = {"R1": "#0b0b0b", "R2": "#eb6834", "R3": "#1baf7a", "R4": "#2a78d6"}
